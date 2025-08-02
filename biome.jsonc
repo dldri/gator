@@ -10,7 +10,7 @@
         "noConsole": {
           "level": "info",
           "options": {
-            "allow": ["log"]
+            "allow": ["log", "error"]
           }
         }
       }
