@@ -14,5 +14,6 @@ export async function getUser(name: string) {
 }
 
 export async function deleteUsers() {
-  await db.delete(users);
+  const result = await db.delete(users);
+  return result;
 }
