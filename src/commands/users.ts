@@ -1,4 +1,4 @@
-import { createUser, getUser } from 'src/lib/db/queries/users';
+import { createUser, deleteUsers, getUser } from 'src/lib/db/queries/users';
 import { setUser } from '../config';
 
 export async function handlerLogin(
@@ -34,4 +34,13 @@ export async function handlerRegister(
 
   setUser(user.name);
   console.log('User created successfully!');
+}
+
+export async function handlerReset(): Promise<void> {
+  const deletedUsers = await deleteUsers();
+  if (!deletedUsers) {
+    throw new Error('Delete failed. Table Users has no User');
+  }
+
+  console.log('Table User has been reset');
 }
