@@ -47,8 +47,8 @@ export async function handlerUsers(): Promise<void> {
   for (const user of users) {
     if (user.name !== currentUser) {
       console.log(`* ${user.name}`);
+    } else {
+      console.log(`* ${user.name} (current)`);
     }
-
-    console.log(`* ${user.name} (current)`);
   }
 }
