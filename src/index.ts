@@ -4,6 +4,7 @@ import {
   runCommand,
 } from './commands/commands';
 import { handlerReset } from './commands/reset';
+import { handlerAgg } from './commands/rss';
 import { handlerLogin, handlerRegister, handlerUsers } from './commands/users';
 
 async function main() {
@@ -22,6 +23,7 @@ async function main() {
   registerCommand(commandsRegistry, 'register', handlerRegister);
   registerCommand(commandsRegistry, 'reset', handlerReset);
   registerCommand(commandsRegistry, 'users', handlerUsers);
+  registerCommand(commandsRegistry, 'agg', handlerAgg);
 
   try {
     await runCommand(commandsRegistry, cmdName, ...cmdArgs);
