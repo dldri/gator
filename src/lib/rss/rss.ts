@@ -14,7 +14,14 @@ export async function fetchFeed(feedURL: string) {
   if (!jObj.rss.channel) {
     throw new Error('The "channel" field is missing from the RSS Feed');
   }
-  return jObj;
+  const channel = jObj.rss.channel;
+  if (!(channel.title && channel.link && channel.description)) {
+    throw new Error('"Title", "Link", or "Description" field is missing');
+  }
+  const title = channel.title;
+  const link = channel.link;
+  const description = channel.description;
+  return { title, link, description };
 }
 
 export interface RSSFeed {
