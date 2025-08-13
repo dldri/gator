@@ -1,10 +1,11 @@
+import { handlerAgg } from './commands/aggregate';
 import {
   type CommandsRegistry,
   registerCommand,
   runCommand,
 } from './commands/commands';
 import { handlerReset } from './commands/reset';
-import { handlerAgg } from './commands/rss';
+
 import { handlerLogin, handlerRegister, handlerUsers } from './commands/users';
 
 async function main() {
