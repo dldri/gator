@@ -28,6 +28,6 @@ export async function getFeeds() {
       createdBy: users.name,
     })
     .from(feeds)
-    .leftJoin(users, eq(feeds.id, users.id));
+    .innerJoin(users, eq(feeds.user_id, users.id));
   return result;
 }
