@@ -40,7 +40,7 @@ function printFeed(feed: Feed, user: User) {
   console.log(`* User:      ${user.name}`);
 }
 
-export async function handleFeeds() {
+export async function handlerFeeds() {
   const feeds = await getFeeds();
   if (!feeds) {
     throw new Error('No feeds found');
