@@ -1,5 +1,6 @@
+import { eq } from 'drizzle-orm';
 import { db } from '..';
-import { feeds } from '../schema';
+import { feeds, users } from '../schema';
 import { firstOrUndefined } from './utils';
 
 export async function createFeed(
@@ -17,4 +18,16 @@ export async function createFeed(
     .returning();
 
   return firstOrUndefined(result);
+}
+
+export async function listFeeds() {
+  const result = await db
+    .select({
+      feedName: feeds.name,
+      url: feeds.url,
+      userName: users.name,
+    })
+    .from(feeds)
+    .leftJoin(users, eq(feeds.id, users.id));
+  return result;
 }
