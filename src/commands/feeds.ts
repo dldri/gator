@@ -52,4 +52,5 @@ export async function handlerFeeds() {
     console.log(`*URL:          ${feed.url}`);
     console.log(`*Created By:   ${feed.createdBy}`);
   }
+  console.log('====================');
 }
