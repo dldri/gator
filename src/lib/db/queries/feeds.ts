@@ -20,12 +20,12 @@ export async function createFeed(
   return firstOrUndefined(result);
 }
 
-export async function listFeeds() {
+export async function getFeeds() {
   const result = await db
     .select({
-      feedName: feeds.name,
+      name: feeds.name,
       url: feeds.url,
-      userName: users.name,
+      createdBy: users.name,
     })
     .from(feeds)
     .leftJoin(users, eq(feeds.id, users.id));
