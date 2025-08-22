@@ -4,7 +4,7 @@ import {
   registerCommand,
   runCommand,
 } from './commands/commands';
-import { handlerAddFeed } from './commands/feeds';
+import { handlerAddFeed, handlerFeeds } from './commands/feeds';
 import { handlerReset } from './commands/reset';
 
 import { handlerLogin, handlerRegister, handlerUsers } from './commands/users';
@@ -27,6 +27,7 @@ async function main() {
   registerCommand(commandsRegistry, 'users', handlerUsers);
   registerCommand(commandsRegistry, 'agg', handlerAgg);
   registerCommand(commandsRegistry, 'addfeed', handlerAddFeed);
+  registerCommand(commandsRegistry, 'feeds', handlerFeeds);
 
   try {
     await runCommand(commandsRegistry, cmdName, ...cmdArgs);
